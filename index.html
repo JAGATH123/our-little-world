@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our little rainy world</title>
+<meta name="claude:search" content="An interactive 3D apology card: a tiny planet with a little round alien holding a sorry sign under rain clouds. The reader taps the clouds to pop them, each one revealing a promise, until the sun comes out and a final question asks for forgiveness. Soft storybook look in a handwritten typeface. Also known as a sorry website, apology page or Three.js love letter.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="A tiny 3D world with rain clouds over it, an apology underneath, and five promises to pop open.">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght,BNCE,INFM@300..800,-100..100,0..100&display=swap">
+<script>document.documentElement.classList.add('js');</script>
+  <script type="module" crossorigin src="./assets/index-pOh65LU0.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Ds5Et1en.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the words</a>
+<canvas class="world" id="world" aria-hidden="true"></canvas>
+<div class="scrim" aria-hidden="true"></div>
+
+<header class="bar">
+  <div class="bar__fade" aria-hidden="true"></div>
+  <p class="bar__mark">For <span data-name>Kanama</span></p>
+  <div class="bar__tools">
+    <button class="tool" id="sound" type="button" aria-pressed="false">Sound</button>
+    <button class="tool" id="pause" type="button" aria-pressed="false">Pause</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="scene" id="storm" data-shot="wide" aria-labelledby="storm-h">
+    <div class="scene__inner">
+      <div class="note">
+        <h1 id="storm-h">It’s raining in our little world.</h1>
+        <p class="lead">That’s my fault, and I’m really sorry, <span data-name>Kanama</span>.</p>
+        <div class="actions"><a class="btn" href="#wrong">Let me make it right</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene scene--low" id="wrong" data-shot="close" aria-labelledby="wrong-h">
+    <div class="scene__inner">
+      <div class="note">
+        <h2 id="wrong-h">I got it wrong.</h2>
+        <p class="statement">You deserved patience and kindness, and I gave you less. No excuses.</p>
+        <p class="aside">I feel so alone without you. So I’m staying out in the rain, keeping your flower dry, until it clears.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene scene--tall" id="promises" data-shot="clouds" aria-labelledby="promises-h">
+    <div class="scene__inner">
+      <div class="note">
+        <h2 id="promises-h">Five clouds, five promises.</h2>
+        <p class="lead">Tap a cloud to pop it. Each one is holding a promise.</p>
+        <ol class="promises">
+          <li class="promise" data-promise="0"><span class="promise__body"><span class="promise__text">I’ll listen first, and fix things second.</span><span class="promise__sealed" aria-hidden="true">still a cloud</span></span></li>
+          <li class="promise" data-promise="1"><span class="promise__body"><span class="promise__text">I’ll say sorry sooner, with no sulking.</span><span class="promise__sealed" aria-hidden="true">still a cloud</span></span></li>
+          <li class="promise" data-promise="2"><span class="promise__body"><span class="promise__text">Hugs on demand, any time of day.</span><span class="promise__sealed" aria-hidden="true">still a cloud</span></span></li>
+          <li class="promise" data-promise="3"><span class="promise__body"><span class="promise__text">Your pick for dinner, a whole week.</span><span class="promise__sealed" aria-hidden="true">still a cloud</span></span></li>
+          <li class="promise" data-promise="4"><span class="promise__body"><span class="promise__text">I’ll remember this, and do better.</span><span class="promise__sealed" aria-hidden="true">still a cloud</span></span></li>
+        </ol>
+        <div class="actions needs-js">
+          <button class="btn" id="pop" type="button">Pop one for me</button>
+          <p class="status" id="pop-status" role="status">5 clouds left</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene scene--high" id="clear" data-shot="sun" aria-labelledby="clear-h">
+    <div class="scene__inner">
+      <div class="note">
+        <h2 id="clear-h" data-clear="Look, the sun’s coming out." data-cloudy="Still a few clouds up there.">Look, the sun’s coming out.</h2>
+        <p class="lead" id="clear-p" data-clear="It always does when you smile. I’ve really missed that smile." data-cloudy="Pop the rest, and the sun comes out.">It always does when you smile. I’ve really missed that smile.</p>
+        <div class="actions needs-js" id="back" hidden><a class="btn" href="#promises">Back to the clouds</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="question" data-shot="pip" aria-labelledby="question-h">
+    <div class="scene__inner">
+      <div class="note">
+        <h2 id="question-h">So, will you forgive me?</h2>
+        <p class="lead">No pressure. I’ll wait out here as long as you need.</p>
+        <div class="actions needs-js" id="answer">
+          <button class="btn btn--yes" id="yes" type="button">Yes, I forgive you</button>
+          <button class="btn" id="notyet" type="button">Not yet</button>
+        </div>
+        <p class="status" id="reply" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="yes-scene" data-shot="party" aria-labelledby="yes-h">
+    <div class="scene__inner">
+      <div class="note">
+        <h2 id="yes-h">Clear skies, all week.</h2>
+        <p class="lead">Thank you, <span data-name>Kanama</span>. I’m so lucky it’s you.</p>
+        <div class="actions needs-js"><button class="btn" id="hug" type="button">Hug Pip</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="end" data-shot="end">
+  <div class="end__inner">
+    <p>Made by hand, for <span data-name>Kanama</span>, by someone very sorry and very in love.</p>
+    <button class="btn needs-js" id="again" type="button">Play it again</button>
+  </div>
+</footer>
+
+</body>
+</html>
